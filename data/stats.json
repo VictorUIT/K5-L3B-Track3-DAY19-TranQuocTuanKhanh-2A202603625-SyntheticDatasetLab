@@ -1,34 +1,34 @@
 {
   "attempts": 152,
   "tasks": 38,
-  "pass": 98,
-  "fail": 54,
-  "pass_rate": 0.645,
-  "kept_unique": 51,
-  "duplicates_dropped": 47,
+  "pass": 104,
+  "fail": 48,
+  "pass_rate": 0.684,
+  "kept_unique": 52,
+  "duplicates_dropped": 52,
   "rejected_by_category": {
-    "duplicate": 47,
-    "sql error": 29,
+    "duplicate": 52,
+    "sql error": 25,
     "wrong values": 12,
-    "wrong row count": 11,
-    "correct on visible DB only": 2
+    "wrong row count": 10,
+    "correct on visible DB only": 1
   },
   "tasks_by_outcome": {
-    "all PASS": 19,
-    "all FAIL": 9,
-    "mixed": 10
+    "all PASS": 21,
+    "all FAIL": 8,
+    "mixed": 9
   },
-  "preference_pairs": 12,
-  "pass_rate_easy": 0.787,
-  "pass_rate_hard": 0.486,
+  "preference_pairs": 10,
+  "pass_rate_easy": 0.8,
+  "pass_rate_hard": 0.556,
   "per_template": {
     "above_avg_spend": {
       "attempts": 8,
-      "pass": 5
+      "pass": 8
     },
     "active_months": {
       "attempts": 8,
-      "pass": 4
+      "pass": 8
     },
     "avg_qty_year": {
       "attempts": 8,
@@ -56,7 +56,7 @@
     },
     "first_order_category": {
       "attempts": 8,
-      "pass": 0
+      "pass": 1
     },
     "growth_categories": {
       "attempts": 8,
@@ -88,7 +88,7 @@
     },
     "top_customers": {
       "attempts": 8,
-      "pass": 8
+      "pass": 6
     },
     "top_referrer": {
       "attempts": 8,

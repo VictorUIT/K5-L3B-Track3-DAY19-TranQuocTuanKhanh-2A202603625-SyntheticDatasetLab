@@ -48,17 +48,17 @@ def _revenue_by_cat(r):
 def _top_customers(r):
     n, y = r.choice([3, 5]), r.choice(YEARS)
     return (f"Find the top {n} customers by total amount spent (quantity x price) on orders placed "
-            f"in {y}. Return customer name and total rounded to 2 decimals, highest first "
+            f"in {y}. Return customer id and total rounded to 2 decimals, highest first "
             f"(ties: lower customer id first).",
-            f"SELECT c.name, ROUND(SUM({REV}), 2) AS total FROM orders o "
-            f"JOIN products p ON p.id = o.product_id JOIN customers c ON c.id = o.customer_id "
+            f"SELECT o.customer_id, ROUND(SUM({REV}), 2) AS total FROM orders o "
+            f"JOIN products p ON p.id = o.product_id "
             f"WHERE strftime('%Y', o.order_date) = '{y}' "
-            f"GROUP BY c.id ORDER BY SUM({REV}) DESC, c.id ASC LIMIT {n}", True)
+            f"GROUP BY o.customer_id ORDER BY SUM({REV}) DESC, o.customer_id ASC LIMIT {n}", True)
 
 
 def _never_ordered(r):
-    return ("List the names of customers who have never placed an order.",
-            "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)", False)
+    return ("List the ids of customers who have never placed an order.",
+            "SELECT id FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)", False)
 
 
 def _avg_qty_year(r):
@@ -92,13 +92,12 @@ def _best_month(r):
 
 
 def _above_avg_spend(r):
-    return ("List the names of customers whose total spend (quantity x price over all their "
+    return ("List the ids of customers whose total spend (quantity x price over all their "
             "orders) is greater than the average total spend among customers who placed at "
             "least one order.",
             f"WITH s AS (SELECT o.customer_id AS cid, SUM({REV}) AS t FROM orders o "
             f"JOIN products p ON p.id = o.product_id GROUP BY o.customer_id) "
-            f"SELECT c.name FROM s JOIN customers c ON c.id = s.cid "
-            f"WHERE s.t > (SELECT AVG(t) FROM s)", False)
+            f"SELECT s.cid FROM s WHERE s.t > (SELECT AVG(t) FROM s)", False)
 
 
 # ---- harder templates: NULLs, date math, integer division, self-join, window functions ----
@@ -136,10 +135,10 @@ def _referrer_other_city(r):
 
 
 def _top_referrer(r):
-    return ("Which customer referred the most other customers? Return their name and the "
+    return ("Which customer referred the most other customers? Return their id and the "
             "number of customers they referred, as one row (ties: lower customer id).",
-            "SELECT ref.name, COUNT(*) AS n FROM customers c JOIN customers ref ON ref.id = c.referrer_id "
-            "GROUP BY ref.id ORDER BY n DESC, ref.id ASC LIMIT 1", True)
+            "SELECT c.referrer_id, COUNT(*) AS n FROM customers c WHERE c.referrer_id IS NOT NULL "
+            "GROUP BY c.referrer_id ORDER BY n DESC, c.referrer_id ASC LIMIT 1", True)
 
 
 def _most_expensive_per_cat(r):
@@ -153,11 +152,11 @@ def _most_expensive_per_cat(r):
 def _first_order_category(r):
     return ("For each customer who placed at least one order, give the category of the product "
             "in their first order (earliest order_date; ties: lower order id). Return customer "
-            "name and category, ordered by customer id.",
+            "id and category, ordered by customer id.",
             "WITH f AS (SELECT customer_id, product_id, ROW_NUMBER() OVER (PARTITION BY customer_id "
             "ORDER BY order_date, id) AS rn FROM orders) "
-            "SELECT c.name, p.category FROM f JOIN customers c ON c.id = f.customer_id "
-            "JOIN products p ON p.id = f.product_id WHERE f.rn = 1 ORDER BY c.id", True)
+            "SELECT f.customer_id, p.category FROM f "
+            "JOIN products p ON p.id = f.product_id WHERE f.rn = 1 ORDER BY f.customer_id", True)
 
 
 def _growth_categories(r):
@@ -171,10 +170,10 @@ def _growth_categories(r):
 
 def _active_months(r):
     k, y = r.choice([3, 4]), r.choice(YEARS)
-    return (f"List the names of customers who placed orders in at least {k} different months "
+    return (f"List the ids of customers who placed orders in at least {k} different months "
             f"of {y}.",
-            f"SELECT c.name FROM orders o JOIN customers c ON c.id = o.customer_id "
-            f"WHERE strftime('%Y', o.order_date) = '{y}' GROUP BY c.id "
+            f"SELECT o.customer_id FROM orders o "
+            f"WHERE strftime('%Y', o.order_date) = '{y}' GROUP BY o.customer_id "
             f"HAVING COUNT(DISTINCT strftime('%m', o.order_date)) >= {k}", False)
 
 
