@@ -129,9 +129,9 @@ def _shipped_pct(r):
 
 
 def _referrer_other_city(r):
-    return ("List the names of customers who were referred by a customer living in a "
+    return ("List the ids of customers who were referred by a customer living in a "
             "different city than their own.",
-            "SELECT c.name FROM customers c JOIN customers ref ON ref.id = c.referrer_id "
+            "SELECT c.id FROM customers c JOIN customers ref ON ref.id = c.referrer_id "
             "WHERE ref.city <> c.city", False)
 
 

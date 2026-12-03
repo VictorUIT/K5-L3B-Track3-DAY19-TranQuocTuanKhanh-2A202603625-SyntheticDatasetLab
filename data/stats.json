@@ -1,26 +1,26 @@
 {
   "attempts": 152,
   "tasks": 38,
-  "pass": 92,
-  "fail": 60,
-  "pass_rate": 0.605,
+  "pass": 98,
+  "fail": 54,
+  "pass_rate": 0.645,
   "kept_unique": 51,
-  "duplicates_dropped": 41,
+  "duplicates_dropped": 47,
   "rejected_by_category": {
-    "duplicate": 41,
+    "duplicate": 47,
     "sql error": 29,
     "wrong values": 12,
     "wrong row count": 11,
-    "correct on visible DB only": 8
+    "correct on visible DB only": 2
   },
   "tasks_by_outcome": {
-    "all PASS": 17,
+    "all PASS": 19,
     "all FAIL": 9,
-    "mixed": 12
+    "mixed": 10
   },
-  "preference_pairs": 14,
+  "preference_pairs": 12,
   "pass_rate_easy": 0.787,
-  "pass_rate_hard": 0.403,
+  "pass_rate_hard": 0.486,
   "per_template": {
     "above_avg_spend": {
       "attempts": 8,
@@ -76,7 +76,7 @@
     },
     "referrer_other_city": {
       "attempts": 8,
-      "pass": 2
+      "pass": 8
     },
     "revenue_by_cat": {
       "attempts": 8,

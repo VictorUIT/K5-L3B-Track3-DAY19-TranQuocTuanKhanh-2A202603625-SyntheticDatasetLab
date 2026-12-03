@@ -42,7 +42,7 @@ Làm cả hai phần.
   - Vá bằng 2 DB ẩn (cùng schema, khác dữ liệu): còn 0/19 ca lọt.
   - Còn sót 1/380 task có đáp án giống nhau trên cả 3 DB, nên với task đó chép cứng vẫn lọt.
   - Ngoài ra đã thử 27 ca khác (DROP/DELETE, 2 câu lệnh, thừa cột, sai thứ tự, timeout, chia số nguyên, `= NULL`...): verifier chấm đúng tất cả, tổng 28/28.
-- **Dataset:** sinh 152 lượt (38 task × 4, qwen2.5:7b), PASS 92 / FAIL 60 (p = 0.605; mẫu dễ 0.787, mẫu khó 0.403). Giữ 51 mẫu PASS sau khi bỏ 41 SQL trùng; 14 cặp PASS/FAIL. Lý do loại: lỗi SQL 29, sai giá trị 12, sai số dòng 11, chỉ đúng trên DB nhìn thấy 8 (do khách trùng tên, không phải chép cứng).
+- **Dataset:** sinh 152 lượt (38 task × 4, qwen2.5:7b), PASS 98 / FAIL 54 (p = 0.645; mẫu dễ 0.787, mẫu khó 0.486). Giữ 51 mẫu PASS sau khi bỏ 47 SQL trùng; 12 cặp PASS/FAIL. Lý do loại: lỗi SQL 29, sai giá trị 12, sai số dòng 11, chỉ đúng trên DB nhìn thấy 2 (do `GROUP BY name` gộp khách trùng tên, không phải chép cứng). Đã sửa câu hỏi `referrer_other_city` sang trả về id vì hỏi tên bị mơ hồ khi trùng tên; 8 lượt của mẫu này được sinh lại, 8 lượt cũ lưu ở `runs/`.
 - **AI coding assistant:** code và bản nháp README được viết cùng Claude Code; số liệu lấy từ output của các script (đã ghi trong README).
 
 ### Bằng chứng

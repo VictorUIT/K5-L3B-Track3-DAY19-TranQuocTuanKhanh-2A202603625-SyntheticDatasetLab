@@ -37,21 +37,21 @@ Ngoài ra, [scripts/check_reference.py](scripts/check_reference.py) xác nhận 
 ## Dataset ([data/](data/))
 
 **Cách sinh:** `qwen2.5:7b` (Ollama, chạy local), temperature 0.8, prompt gồm schema + câu hỏi, model nộp một lần (không khám phá DB trước).
-38 task (seed 2000–2037, mỗi mẫu 2 task) × 4 lượt = **152 lượt**, chạy hết 1810s. Mọi lượt, cả PASS lẫn FAIL, đều được lưu lại nguyên văn.
+38 task (seed 2000–2037, mỗi mẫu 2 task) × 4 lượt = **152 lượt**, chạy hết 1810s. Mẫu `referrer_other_city` được sinh lại 8 lượt (64s) sau khi sửa câu hỏi; xem cuối mục này. Mọi lượt, cả PASS lẫn FAIL, đều được lưu lại nguyên văn.
 
 | | Số |
 |---|---|
-| Lượt sinh | 152 (PASS 92 · FAIL 60) |
-| Pass rate p | **0.605**: mẫu dễ 0.787 · mẫu khó 0.403 |
+| Lượt sinh | 152 (PASS 98 · FAIL 54) |
+| Pass rate p | **0.645**: mẫu dễ 0.787 · mẫu khó 0.486 |
 | **Giữ** (PASS, đã bỏ SQL trùng trong cùng task) | **51** |
-| Bỏ vì trùng | 41 |
-| Task toàn PASS / toàn FAIL / có cả hai | 17 / 9 / 12 |
-| Cặp (PASS, FAIL) cùng task | 14 |
-| FAIL theo loại | lỗi SQL 29 · sai giá trị 12 · sai số dòng 11 · chỉ đúng trên DB nhìn thấy 8 |
+| Bỏ vì trùng | 47 |
+| Task toàn PASS / toàn FAIL / có cả hai | 19 / 9 / 10 |
+| Cặp (PASS, FAIL) cùng task | 12 |
+| FAIL theo loại | lỗi SQL 29 · sai giá trị 12 · sai số dòng 11 · chỉ đúng trên DB nhìn thấy 2 |
 
-Lần probe trước khi thêm mẫu khó cho p = 0.80 (30 lượt, chỉ có mẫu dễ, seed khác: [runs/probe_qwen2.5-7b.txt](runs/probe_qwen2.5-7b.txt)). Sau khi thêm 9 mẫu khó, số task có cả PASS lẫn FAIL là 12/38.
+Lần probe trước khi thêm mẫu khó cho p = 0.80 (30 lượt, chỉ có mẫu dễ, seed khác: [runs/probe_qwen2.5-7b.txt](runs/probe_qwen2.5-7b.txt)). Sau khi thêm 9 mẫu khó, số task có cả PASS lẫn FAIL là 10/38.
 
-PASS theo từng mẫu (mỗi mẫu 8 lượt): `avg_qty_year` `cat_price` `city_most_orders` `count_city` `never_ordered` `products_k_customers` `top_customers` `unshipped_value` 8 · `top_referrer` 7 · `avg_ship_days` 6 · `above_avg_spend` 5 · `active_months` 4 · `best_month` `referrer_other_city` `shipped_pct` 2 · `revenue_by_cat` `first_order_category` `growth_categories` `most_expensive_per_cat` **0**.
+PASS theo từng mẫu (mỗi mẫu 8 lượt): `avg_qty_year` `cat_price` `city_most_orders` `count_city` `never_ordered` `products_k_customers` `referrer_other_city` `top_customers` `unshipped_value` 8 · `top_referrer` 7 · `avg_ship_days` 6 · `above_avg_spend` 5 · `active_months` 4 · `best_month` `shipped_pct` 2 · `revenue_by_cat` `first_order_category` `growth_categories` `most_expensive_per_cat` **0**.
 
 **Vài mẫu bị loại** (đầy đủ ở [data/rejected.jsonl](data/rejected.jsonl)):
 
@@ -60,18 +60,19 @@ PASS theo từng mẫu (mỗi mẫu 8 lượt): `avg_qty_year` `cat_price` `city
 | `revenue_by_cat` | `SUM(o.quantity * pr.price)`, nhưng chỉ có alias `p` | FAIL: `no such column: pr.price` |
 | `most_expensive_per_cat` | join với `MAX(price)` **và** `MIN(id)` của cả nhóm, hai điều kiện này hiếm khi rơi vào cùng một dòng | FAIL: sai số dòng, cần 5 nhưng ra 0 |
 | `first_order_category` | lấy đơn có `MIN(id)`, không phải đơn có ngày sớm nhất | FAIL: sai giá trị |
-| `referrer_other_city` | `SELECT DISTINCT c1.name ...` gộp hai khách khác nhau nhưng trùng tên | FAIL: đúng trên DB nhìn thấy, sai trên DB ẩn |
+| `top_referrer` | `GROUP BY referrer.name` cộng chung hai người giới thiệu trùng tên | FAIL: đúng trên DB nhìn thấy, sai trên DB ẩn |
 
-Về 8 lượt "chỉ đúng trên DB nhìn thấy": cả 8 lượt đều **không** phải chép cứng đáp án, vì ở chế độ này model không được xem dữ liệu.
-- 6 lượt là `DISTINCT name` ở `referrer_other_city`.
-- 2 lượt là `GROUP BY name`, cộng chung chi tiêu của các khách trùng tên.
+Về 2 lượt "chỉ đúng trên DB nhìn thấy": cả 2 đều **không** phải chép cứng đáp án, vì ở chế độ này model không được xem dữ liệu. Đó là `GROUP BY name`, cộng chung chi tiêu của các khách trùng tên. DB nhìn thấy tình cờ không có khách trùng tên trong kết quả, nên chỉ DB ẩn bắt được lỗi này.
 
-DB nhìn thấy tình cờ không có khách trùng tên trong kết quả, nên chỉ DB ẩn bắt được các lỗi này.
+**Đã sửa một câu hỏi mơ hồ.**
+- **Vấn đề:** ban đầu `referrer_other_city` hỏi *tên* khách, nhưng có những khách khác nhau mà trùng tên. Model dùng `DISTINCT name` và bị loại 6/8 lượt; lỗi này là do câu hỏi, không hẳn do model.
+- **Cách sửa:** đổi câu hỏi và SQL tham chiếu sang trả về *id* khách.
+- **Kết quả:** 8 lượt cũ (2 PASS, 6 FAIL) được giữ lại ở [runs/attempts_referrer_other_city_old_question.jsonl](runs/attempts_referrer_other_city_old_question.jsonl), không tính vào số liệu. Sinh lại 8 lượt với câu hỏi mới thì cả 8/8 đều PASS ([runs/generate_log_referrer_ids.txt](runs/generate_log_referrer_ids.txt)).
 
 **File:**
 - [data/dataset.jsonl](data/dataset.jsonl): 51 mẫu giữ lại.
 - [data/rejected.jsonl](data/rejected.jsonl): 101 mẫu bị loại (60 FAIL + 41 trùng), có lý do.
-- [data/pairs.jsonl](data/pairs.jsonl): 14 cặp.
+- [data/pairs.jsonl](data/pairs.jsonl): 12 cặp.
 - [data/attempts.jsonl](data/attempts.jsonl): 152 lượt thô.
 - [data/stats.json](data/stats.json): toàn bộ số liệu.
 
@@ -94,7 +95,7 @@ Chỉ dùng Python stdlib (3.12). Model chạy local qua Ollama, miễn phí. Kh
 - Chỉ có một model (qwen2.5:7b, T=0.8), sinh một lần (one-shot, không dùng bước `query` để khám phá trước).
 - Một SQL được PASS nghĩa là **cho kết quả đúng trên 3 DB**, không có nghĩa là SQL đó đúng về mặt logic. Một SQL sai logic vẫn có thể trùng kết quả một cách tình cờ, nhất là khi DB nhỏ.
 - Số được so sau khi làm tròn 2 chữ số. Task có thứ tự mà model bỏ `ORDER BY` vẫn PASS nếu SQLite tình cờ trả đúng thứ tự. Khi kết quả rỗng thì không kiểm số cột.
-- Câu hỏi "list the names of customers" mơ hồ khi có khách trùng tên: SQL tham chiếu giữ một dòng cho mỗi khách, nên 6 lượt dùng `DISTINCT name` bị loại. Có thể coi đây là chấm hơi khắt khe; cách sửa là trả về id, hoặc ghi rõ trong câu hỏi.
+- Đã đổi `referrer_other_city` sang trả về id, nhưng 6 mẫu khác vẫn trả về tên khách (`never_ordered`, `above_avg_spend`, `active_months`, `top_customers`, `top_referrer`, `first_order_category`). Các mẫu này vẫn có thể mơ hồ khi model gộp hoặc bỏ trùng theo tên.
 - 9/38 task toàn FAIL (4 mẫu 0/8). Đã kiểm tra mẫu bị loại thì thấy đều là model sai thật, nhưng các mẫu này hiện chưa cho mẫu PASS nào vào dataset.
 - Bỏ trùng chỉ dựa trên SQL đã chuẩn hoá khoảng trắng và chữ hoa/thường. Hai câu SQL giống nhau về nghĩa nhưng viết khác vẫn được giữ cả hai.
 

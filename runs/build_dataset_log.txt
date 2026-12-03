@@ -1,8 +1,8 @@
-attempts=152 tasks=38 PASS=92 FAIL=60 p=0.605
-p easy=0.787  p hard=0.403
-kept (unique PASS)=51  duplicates dropped=41  pairs=14
-tasks: {'all PASS': 17, 'all FAIL': 9, 'mixed': 12}
-rejected by category: {'duplicate': 41, 'sql error': 29, 'wrong values': 12, 'wrong row count': 11, 'correct on visible DB only': 8}
+attempts=152 tasks=38 PASS=98 FAIL=54 p=0.645
+p easy=0.787  p hard=0.486
+kept (unique PASS)=51  duplicates dropped=47  pairs=12
+tasks: {'all PASS': 19, 'all FAIL': 9, 'mixed': 10}
+rejected by category: {'duplicate': 47, 'sql error': 29, 'wrong values': 12, 'wrong row count': 11, 'correct on visible DB only': 2}
 template                 attempts  pass
 above_avg_spend                 8     5
 active_months                   8     4
@@ -17,7 +17,7 @@ growth_categories               8     0
 most_expensive_per_cat          8     0
 never_ordered                   8     8
 products_k_customers            8     8
-referrer_other_city             8     2
+referrer_other_city             8     8
 revenue_by_cat                  8     0
 shipped_pct                     8     2
 top_customers                   8     8
