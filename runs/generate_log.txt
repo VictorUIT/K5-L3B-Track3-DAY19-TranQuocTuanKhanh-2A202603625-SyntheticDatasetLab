@@ -1,0 +1,153 @@
+[1] seed=2000 a=0 cat_price                PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[2] seed=2000 a=1 cat_price                PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[3] seed=2000 a=2 cat_price                PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[4] seed=2000 a=3 cat_price                PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[5] seed=2001 a=0 city_most_orders         PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[6] seed=2001 a=1 city_most_orders         PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[7] seed=2001 a=2 city_most_orders         PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[8] seed=2001 a=3 city_most_orders         PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[9] seed=2002 a=0 count_city               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[10] seed=2002 a=1 count_city               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[11] seed=2002 a=2 count_city               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[12] seed=2002 a=3 count_city               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[13] seed=2003 a=0 first_order_category     FAIL  sql error: no such column: order_id
+[14] seed=2003 a=1 first_order_category     FAIL  wrong values
+[15] seed=2003 a=2 first_order_category     FAIL  wrong values
+[16] seed=2003 a=3 first_order_category     FAIL  wrong values
+[17] seed=2004 a=0 growth_categories        FAIL  sql error: no such column: price
+[18] seed=2004 a=1 growth_categories        FAIL  sql error: no such column: pr.price
+[19] seed=2004 a=2 growth_categories        FAIL  wrong row count: expected 2, got 5
+[20] seed=2004 a=3 growth_categories        FAIL  sql error: no such column: price
+[21] seed=2005 a=0 most_expensive_per_cat   FAIL  wrong row count: expected 5, got 0
+[22] seed=2005 a=1 most_expensive_per_cat   FAIL  wrong row count: expected 5, got 0
+[23] seed=2005 a=2 most_expensive_per_cat   FAIL  wrong row count: expected 5, got 0
+[24] seed=2005 a=3 most_expensive_per_cat   FAIL  wrong row count: expected 5, got 0
+[25] seed=2006 a=0 never_ordered            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[26] seed=2006 a=1 never_ordered            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[27] seed=2006 a=2 never_ordered            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[28] seed=2006 a=3 never_ordered            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[29] seed=2007 a=0 products_k_customers     PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[30] seed=2007 a=1 products_k_customers     PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[31] seed=2007 a=2 products_k_customers     PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[32] seed=2007 a=3 products_k_customers     PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[33] seed=2008 a=0 referrer_other_city      FAIL  correct on visible DB but wrong on hidden DB #2 (likely hard
+[34] seed=2008 a=1 referrer_other_city      FAIL  correct on visible DB but wrong on hidden DB #2 (likely hard
+[35] seed=2008 a=2 referrer_other_city      PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[36] seed=2008 a=3 referrer_other_city      FAIL  correct on visible DB but wrong on hidden DB #2 (likely hard
+[37] seed=2009 a=0 revenue_by_cat           FAIL  sql error: no such column: pr.price
+[38] seed=2009 a=1 revenue_by_cat           FAIL  sql error: no such column: pr.price
+[39] seed=2009 a=2 revenue_by_cat           FAIL  sql error: no such column: pr.price
+[40] seed=2009 a=3 revenue_by_cat           FAIL  sql error: no such column: pr.price
+[41] seed=2010 a=0 shipped_pct              PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[42] seed=2010 a=1 shipped_pct              PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[43] seed=2010 a=2 shipped_pct              FAIL  wrong values
+[44] seed=2010 a=3 shipped_pct              FAIL  wrong values
+[45] seed=2011 a=0 top_customers            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[46] seed=2011 a=1 top_customers            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[47] seed=2011 a=2 top_customers            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[48] seed=2011 a=3 top_customers            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[49] seed=2012 a=0 top_referrer             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[50] seed=2012 a=1 top_referrer             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[51] seed=2012 a=2 top_referrer             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[52] seed=2012 a=3 top_referrer             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[53] seed=2013 a=0 unshipped_value          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[54] seed=2013 a=1 unshipped_value          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[55] seed=2013 a=2 unshipped_value          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[56] seed=2013 a=3 unshipped_value          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[57] seed=2014 a=0 above_avg_spend          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[58] seed=2014 a=1 above_avg_spend          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[59] seed=2014 a=2 above_avg_spend          FAIL  sql error: no such table: avg_sp
+[60] seed=2014 a=3 above_avg_spend          FAIL  correct on visible DB but wrong on hidden DB #2 (likely hard
+[61] seed=2015 a=0 active_months            FAIL  wrong row count: expected 9, got 0
+[62] seed=2015 a=1 active_months            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[63] seed=2015 a=2 active_months            FAIL  sql error: no such function: DATE_TRUNC
+[64] seed=2015 a=3 active_months            FAIL  wrong row count: expected 9, got 0
+[65] seed=2016 a=0 avg_qty_year             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[66] seed=2016 a=1 avg_qty_year             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[67] seed=2016 a=2 avg_qty_year             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[68] seed=2016 a=3 avg_qty_year             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[69] seed=2017 a=0 avg_ship_days            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[70] seed=2017 a=1 avg_ship_days            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[71] seed=2017 a=2 avg_ship_days            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[72] seed=2017 a=3 avg_ship_days            FAIL  sql error: no such function: JULIAN_DAY
+[73] seed=2018 a=0 best_month               FAIL  wrong values
+[74] seed=2018 a=1 best_month               FAIL  sql error: no such column: q
+[75] seed=2018 a=2 best_month               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[76] seed=2018 a=3 best_month               FAIL  sql error: no such column: q.quantity
+[77] seed=2019 a=0 cat_price                PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[78] seed=2019 a=1 cat_price                PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[79] seed=2019 a=2 cat_price                PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[80] seed=2019 a=3 cat_price                PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[81] seed=2020 a=0 city_most_orders         PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[82] seed=2020 a=1 city_most_orders         PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[83] seed=2020 a=2 city_most_orders         PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[84] seed=2020 a=3 city_most_orders         PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[85] seed=2021 a=0 count_city               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[86] seed=2021 a=1 count_city               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[87] seed=2021 a=2 count_city               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[88] seed=2021 a=3 count_city               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[89] seed=2022 a=0 first_order_category     FAIL  sql error: no such column: o.product_id
+[90] seed=2022 a=1 first_order_category     FAIL  wrong values
+[91] seed=2022 a=2 first_order_category     FAIL  wrong values
+[92] seed=2022 a=3 first_order_category     FAIL  sql error: no such column: o.product_id
+[93] seed=2023 a=0 growth_categories        FAIL  sql error: no such column: price
+[94] seed=2023 a=1 growth_categories        FAIL  wrong row count: expected 2, got 5
+[95] seed=2023 a=2 growth_categories        FAIL  sql error: no such column: price
+[96] seed=2023 a=3 growth_categories        FAIL  sql error: no such column: price
+[97] seed=2024 a=0 most_expensive_per_cat   FAIL  wrong row count: expected 5, got 1
+[98] seed=2024 a=1 most_expensive_per_cat   FAIL  wrong row count: expected 5, got 9
+[99] seed=2024 a=2 most_expensive_per_cat   FAIL  sql error: near "QUALIFY": syntax error
+[100] seed=2024 a=3 most_expensive_per_cat   FAIL  wrong row count: expected 5, got 1
+[101] seed=2025 a=0 never_ordered            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[102] seed=2025 a=1 never_ordered            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[103] seed=2025 a=2 never_ordered            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[104] seed=2025 a=3 never_ordered            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[105] seed=2026 a=0 products_k_customers     PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[106] seed=2026 a=1 products_k_customers     PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[107] seed=2026 a=2 products_k_customers     PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[108] seed=2026 a=3 products_k_customers     PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[109] seed=2027 a=0 referrer_other_city      FAIL  correct on visible DB but wrong on hidden DB #2 (likely hard
+[110] seed=2027 a=1 referrer_other_city      FAIL  correct on visible DB but wrong on hidden DB #2 (likely hard
+[111] seed=2027 a=2 referrer_other_city      FAIL  correct on visible DB but wrong on hidden DB #2 (likely hard
+[112] seed=2027 a=3 referrer_other_city      PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[113] seed=2028 a=0 revenue_by_cat           FAIL  sql error: no such column: pr.price
+[114] seed=2028 a=1 revenue_by_cat           FAIL  sql error: no such column: pr.price
+[115] seed=2028 a=2 revenue_by_cat           FAIL  sql error: no such column: pr.price
+[116] seed=2028 a=3 revenue_by_cat           FAIL  sql error: no such column: pr.price
+[117] seed=2029 a=0 shipped_pct              FAIL  wrong values
+[118] seed=2029 a=1 shipped_pct              FAIL  wrong values
+[119] seed=2029 a=2 shipped_pct              FAIL  wrong values
+[120] seed=2029 a=3 shipped_pct              FAIL  wrong values
+[121] seed=2030 a=0 top_customers            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[122] seed=2030 a=1 top_customers            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[123] seed=2030 a=2 top_customers            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[124] seed=2030 a=3 top_customers            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[125] seed=2031 a=0 top_referrer             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[126] seed=2031 a=1 top_referrer             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[127] seed=2031 a=2 top_referrer             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[128] seed=2031 a=3 top_referrer             FAIL  correct on visible DB but wrong on hidden DB #1 (likely hard
+[129] seed=2032 a=0 unshipped_value          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[130] seed=2032 a=1 unshipped_value          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[131] seed=2032 a=2 unshipped_value          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[132] seed=2032 a=3 unshipped_value          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[133] seed=2033 a=0 above_avg_spend          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[134] seed=2033 a=1 above_avg_spend          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[135] seed=2033 a=2 above_avg_spend          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[136] seed=2033 a=3 above_avg_spend          FAIL  sql error: near "WHERE": syntax error
+[137] seed=2034 a=0 active_months            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[138] seed=2034 a=1 active_months            FAIL  sql error: no such function: DATE_TRUNC
+[139] seed=2034 a=2 active_months            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[140] seed=2034 a=3 active_months            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[141] seed=2035 a=0 avg_qty_year             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[142] seed=2035 a=1 avg_qty_year             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[143] seed=2035 a=2 avg_qty_year             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[144] seed=2035 a=3 avg_qty_year             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[145] seed=2036 a=0 avg_ship_days            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[146] seed=2036 a=1 avg_ship_days            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[147] seed=2036 a=2 avg_ship_days            FAIL  sql error: no such function: JULIAN_DAY
+[148] seed=2036 a=3 avg_ship_days            PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[149] seed=2037 a=0 best_month               PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+[150] seed=2037 a=1 best_month               FAIL  sql error: no such column: q
+[151] seed=2037 a=2 best_month               FAIL  sql error: no such column: q
+[152] seed=2037 a=3 best_month               FAIL  sql error: no such column: q
+new attempts: 152  (1810s)

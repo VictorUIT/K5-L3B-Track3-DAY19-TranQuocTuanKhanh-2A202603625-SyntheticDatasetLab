@@ -1,0 +1,33 @@
+# python scripts/probe_model.py --tasks 10 --k 3   (2026-12-03, qwen2.5:7b via Ollama, T=0.8)
+seed=1000 above_avg_spend        PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1000 above_avg_spend        FAIL  wrong row count: expected 14, got 12
+seed=1000 above_avg_spend        PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1001 avg_qty_year           PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1001 avg_qty_year           PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1001 avg_qty_year           PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1002 best_month             FAIL  wrong values
+seed=1002 best_month             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1002 best_month             FAIL  wrong values
+seed=1003 cat_price              PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1003 cat_price              PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1003 cat_price              PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1004 city_most_orders       PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1004 city_most_orders       PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1004 city_most_orders       PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1005 count_city             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1005 count_city             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1005 count_city             PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1006 never_ordered          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1006 never_ordered          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1006 never_ordered          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1007 products_k_customers   PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1007 products_k_customers   PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1007 products_k_customers   PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1008 revenue_by_cat         FAIL  sql error: no such column: pr.price
+seed=1008 revenue_by_cat         FAIL  sql error: no such column: pr.price
+seed=1008 revenue_by_cat         FAIL  sql error: no such column: pr.price
+seed=1009 top_customers          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1009 top_customers          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1009 top_customers          PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+
+model=qwen2.5:7b T=0.8  attempts=30  PASS=24  p=0.80  tasks with both PASS and FAIL: 2/10  (339s)

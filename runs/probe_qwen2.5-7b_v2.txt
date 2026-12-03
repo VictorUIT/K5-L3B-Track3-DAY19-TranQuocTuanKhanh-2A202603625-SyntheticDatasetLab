@@ -1,0 +1,11 @@
+# python scripts/probe_model.py --tasks 19 --k 3   (2026-12-03, qwen2.5:7b via Ollama, T=0.8, 19 templates)
+seed=1000 products_k_customers   PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1000 products_k_customers   PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1000 products_k_customers   PASS  matches reference on 3 DBs (1 visible + 2 hidden)
+seed=1001 referrer_other_city    FAIL  correct on visible DB but wrong on hidden DB #1 (likely hardcoded or o
+seed=1001 referrer_other_city    FAIL  correct on visible DB but wrong on hidden DB #1 (likely hardcoded or o
+seed=1001 referrer_other_city    FAIL  correct on visible DB but wrong on hidden DB #1 (likely hardcoded or o
+seed=1002 revenue_by_cat         FAIL  sql error: no such column: pr.price
+seed=1002 revenue_by_cat         FAIL  sql error: no such column: pr.price
+seed=1002 revenue_by_cat         FAIL  sql error: no such column: pr.price
+# STOPPED by hand after the lines above (replaced by scripts/generate.py run, which covers all 19 templates)

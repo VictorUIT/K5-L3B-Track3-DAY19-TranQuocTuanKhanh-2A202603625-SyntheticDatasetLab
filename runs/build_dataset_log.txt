@@ -1,0 +1,26 @@
+attempts=152 tasks=38 PASS=92 FAIL=60 p=0.605
+p easy=0.787  p hard=0.403
+kept (unique PASS)=51  duplicates dropped=41  pairs=14
+tasks: {'all PASS': 17, 'all FAIL': 9, 'mixed': 12}
+rejected by category: {'duplicate': 41, 'sql error': 29, 'wrong values': 12, 'wrong row count': 11, 'correct on visible DB only': 8}
+template                 attempts  pass
+above_avg_spend                 8     5
+active_months                   8     4
+avg_qty_year                    8     8
+avg_ship_days                   8     6
+best_month                      8     2
+cat_price                       8     8
+city_most_orders                8     8
+count_city                      8     8
+first_order_category            8     0
+growth_categories               8     0
+most_expensive_per_cat          8     0
+never_ordered                   8     8
+products_k_customers            8     8
+referrer_other_city             8     2
+revenue_by_cat                  8     0
+shipped_pct                     8     2
+top_customers                   8     8
+top_referrer                    8     7
+unshipped_value                 8     8
+re-grade mismatches vs log: 0

@@ -1,0 +1,104 @@
+{
+  "attempts": 152,
+  "tasks": 38,
+  "pass": 92,
+  "fail": 60,
+  "pass_rate": 0.605,
+  "kept_unique": 51,
+  "duplicates_dropped": 41,
+  "rejected_by_category": {
+    "duplicate": 41,
+    "sql error": 29,
+    "wrong values": 12,
+    "wrong row count": 11,
+    "correct on visible DB only": 8
+  },
+  "tasks_by_outcome": {
+    "all PASS": 17,
+    "all FAIL": 9,
+    "mixed": 12
+  },
+  "preference_pairs": 14,
+  "pass_rate_easy": 0.787,
+  "pass_rate_hard": 0.403,
+  "per_template": {
+    "above_avg_spend": {
+      "attempts": 8,
+      "pass": 5
+    },
+    "active_months": {
+      "attempts": 8,
+      "pass": 4
+    },
+    "avg_qty_year": {
+      "attempts": 8,
+      "pass": 8
+    },
+    "avg_ship_days": {
+      "attempts": 8,
+      "pass": 6
+    },
+    "best_month": {
+      "attempts": 8,
+      "pass": 2
+    },
+    "cat_price": {
+      "attempts": 8,
+      "pass": 8
+    },
+    "city_most_orders": {
+      "attempts": 8,
+      "pass": 8
+    },
+    "count_city": {
+      "attempts": 8,
+      "pass": 8
+    },
+    "first_order_category": {
+      "attempts": 8,
+      "pass": 0
+    },
+    "growth_categories": {
+      "attempts": 8,
+      "pass": 0
+    },
+    "most_expensive_per_cat": {
+      "attempts": 8,
+      "pass": 0
+    },
+    "never_ordered": {
+      "attempts": 8,
+      "pass": 8
+    },
+    "products_k_customers": {
+      "attempts": 8,
+      "pass": 8
+    },
+    "referrer_other_city": {
+      "attempts": 8,
+      "pass": 2
+    },
+    "revenue_by_cat": {
+      "attempts": 8,
+      "pass": 0
+    },
+    "shipped_pct": {
+      "attempts": 8,
+      "pass": 2
+    },
+    "top_customers": {
+      "attempts": 8,
+      "pass": 8
+    },
+    "top_referrer": {
+      "attempts": 8,
+      "pass": 7
+    },
+    "unshipped_value": {
+      "attempts": 8,
+      "pass": 8
+    }
+  },
+  "regrade_mismatch_vs_log": 0,
+  "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  city TEXT NOT NULL,\n  joined_year INTEGER NOT NULL,\n  referrer_id INTEGER REFERENCES customers(id)  -- customer who referred them; NULL if none\n);\nCREATE TABLE products (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  category TEXT NOT NULL,\n  price REAL NOT NULL\n);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(id),\n  product_id INTEGER NOT NULL REFERENCES products(id),\n  quantity INTEGER NOT NULL,\n  order_date TEXT NOT NULL,  -- 'YYYY-MM-DD'\n  ship_date TEXT            -- 'YYYY-MM-DD'; NULL if not shipped yet\n);"
+}
